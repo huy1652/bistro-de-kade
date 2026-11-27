@@ -42,7 +42,7 @@ first task: reserve a seat at an event.
 
 | Role | Member | Works in a pair with |
 | --- | --- | --- |
-| Releases and repository | TODO: Huiyijn | TODO: name |
+| Releases and repository | TODO: Huiying | TODO: name |
 | Content model and data | TODO: name | TODO: name |
 | The informational task | TODO: Ayoub | TODO: name |
 | The transactional task | TODO: Berk | TODO: Enes |
@@ -58,16 +58,15 @@ first task: reserve a seat at an event.
 **Guidance.** One line for each of the four points below is enough. Use one channel for the whole
 team.
 
-**Example:** We use one team chat for everything about the project, and we answer a teammate within
-one working day. We meet for 30 minutes every Monday. Ben writes three lines of notes in the team
-chat.
+**Example:** We primarly use whatsapp, when we have to communicate with voice we will use discord. 
+
 
 </td></tr></table>
 
-- **Where we talk:** TODO: a chat, a call, in person
-- **How quickly we answer a teammate:** TODO:
-- **When and how long we meet:** TODO:
-- **Where we write down what we agreed:** TODO:
+- **Where we talk:** Chat: Whatsapp, Call: Discord
+- **How quickly we answer a teammate:** 10 minutes
+- **When and how long we meet:** 26/11/2026, 2 hours and 30 minutes
+- **Where we write down what we agreed:** Teams agreement on github
 
 ## How we decide
 
@@ -75,16 +74,14 @@ chat.
 
 **Guidance.** One line for each of the four points below is enough.
 
-**Example:** Inside a role, the role holder decides and tells the team. A change to the content
-model needs the content-model pair. A change to a user task's steps, or to the brief, needs the whole
-team. If we cannot agree in one meeting, the role holder decides and writes a decision record.
+**Example:** Role holders make decisions within their own domain and keep the team informed. Changes to the content model require sign-off from the content-model pair, while changes to the brief or user task steps require full team alignment. If the team can't reach a consensus within a single meeting, the role holder makes the final call and documents it in a decision record.
 
 </td></tr></table>
 
-- **What a role holder decides alone:** TODO:
-- **What needs the pair:** TODO:
-- **What needs the whole team:** TODO:
-- **How we settle a disagreement, and when we write a decision record:** TODO:
+- **What a role holder decides alone:** stuff inside his domain
+- **What needs the pair:** change to the content model
+- **What needs the whole team:** Changes to user brief or user task
+- **How we settle a disagreement, and when we write a decision record:** We vote.
 
 ## When a pull request is done
 
@@ -109,7 +106,6 @@ The author of a pull request merges it when all of this is true:
 
 We ask a teammate for a review when the author is not sure of a change.
 
-TODO: keep this list or change it, add your own rules, then delete this line.
 
 ## The AI note
 
@@ -129,7 +125,7 @@ Every pull request has the section *AI note: what I asked AI, and what I checked
 heading. The note is one or two lines and has two parts: *What I asked AI* and *What I checked*. When
 no AI tool was used, the note says "No AI used".
 
-- **How we check what an AI tool wrote before we use it:** TODO:
+- **How we check what an AI tool wrote before we use it:** Use different sources to see if its correct.
 
 ## When someone stops contributing
 
@@ -152,7 +148,6 @@ and update this agreement.
 
 ## Agreed by
 
-<table width="100%"><tr></tr><tr><td>
 
 **Guidance.** Write one row per member: their first name or GitHub username, and the date they
 agreed. The date of the meeting where you wrote the agreement is fine. Add a row for each further
@@ -164,7 +159,8 @@ member. Update the agreement when a member leaves or joins, or when the roles ch
 
 | Member | Date |
 | --- | --- |
-| TODO: name | TODO: date |
-| TODO: name | TODO: date |
-| TODO: name | TODO: date |
-| TODO: name | TODO: date |
+| Berk | 27 November 2026 |
+| Enes | 27 November 2026 |
+| Ayoub | 27 November 2026 |
+| Huiying | 27 November 2026 |
+| Martha | 27 November 2026 |
