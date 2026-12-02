@@ -42,12 +42,12 @@ first task: reserve a seat at an event.
 
 | Role | Member | Works in a pair with |
 | --- | --- | --- |
-| Releases and repository | TODO: Huiying | TODO: name |
-| Content model and data | TODO: name | TODO: name |
-| The informational task | TODO: Ayoub | TODO: name |
-| The transactional task | TODO: Berk | TODO: Enes |
-| Design and accessibility | TODO: Martha | TODO: name |
-| Research and testing | TODO: Enes | TODO: Berk |
+| Releases and repository | Huiying | Ayoub |
+| Content model and data | Oscar | Martha |
+| The informational task | Ayoub | Huiying |
+| The transactional task | Berk | Enes |
+| Design and accessibility | Martha | Oscar |
+| Research and testing | Enes | Berk |
 
 - **How we share the roles:** TODO: "As the course's default for our team size", or how you do it differently, and why
 
@@ -64,9 +64,9 @@ team.
 </td></tr></table>
 
 - **Where we talk:** Chat: Whatsapp, Call: Discord
-- **How quickly we answer a teammate:** 10 minutes
-- **When and how long we meet:** 26/11/2026, 2 hours and 30 minutes
-- **Where we write down what we agreed:** Teams agreement on github
+- **How quickly we answer a teammate:** 3h
+- **When and how long we meet:** Once a week for 3h
+- **Where we write down what we agreed:** In the Whatsapp chat. A bigger product or technical choice gets a decision record in `docs/decisions/`
 
 ## How we decide
 
@@ -78,10 +78,10 @@ team.
 
 </td></tr></table>
 
-- **What a role holder decides alone:** stuff inside his domain
-- **What needs the pair:** change to the content model
-- **What needs the whole team:** Changes to user brief or user task
-- **How we settle a disagreement, and when we write a decision record:** We vote.
+- **What a role holder decides alone:** Decisions within their own domain
+- **What needs the pair:** Decisions affecting a specific task must be discussed with the pair responsible
+- **What needs the whole team:** Changes to user brief or user task. Important changes to the project
+- **How we settle a disagreement, and when we write a decision record:** We vote. If its a tide, the role holder decides
 
 ## When a pull request is done
 
@@ -125,7 +125,7 @@ Every pull request has the section *AI note: what I asked AI, and what I checked
 heading. The note is one or two lines and has two parts: *What I asked AI* and *What I checked*. When
 no AI tool was used, the note says "No AI used".
 
-- **How we check what an AI tool wrote before we use it:** Use different sources to see if its correct.
+- **How we check what an AI tool wrote before we use it:** Use different sources to see if its correct. Run it and read it before merging it.
 
 ## When someone stops contributing
 
@@ -141,10 +141,10 @@ and update this agreement.
 
 </td></tr></table>
 
-- **What counts as stopping for us:** TODO: for example no answer for a number of days, or a task left open after its date
-- **What the pair does first:** TODO:
-- **What the whole team does next:** TODO: with a new task and a date
-- **How we record what happened:** We change this agreement when we share the roles or the work again.
+- **What counts as stopping for us:** No answer for two of days, or a task left open after its date
+- **What the pair does first:** The other member talks to them within two day
+- **What the whole team does next:** If nothing changes in the next 4 days, we write down what happened and share the work again in this file
+- **How we record what happened:** We change this agreement when we share the roles or the work again
 
 ## Agreed by
 
@@ -159,8 +159,9 @@ member. Update the agreement when a member leaves or joins, or when the roles ch
 
 | Member | Date |
 | --- | --- |
-| Berk | 27 November 2026 |
-| Enes | 27 November 2026 |
-| Ayoub | 27 November 2026 |
-| Huiying | 27 November 2026 |
-| Martha | 27 November 2026 |
+| Berk | 2 December 2026 |
+| Enes | 2 December 2026 |
+| Ayoub | 2 December 2026 |
+| Huiying | 2 December 2026 |
+| Martha | 2 December 2026 |
+| Oscar | 2 December 2026 |
