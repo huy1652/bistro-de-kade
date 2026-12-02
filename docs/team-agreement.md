@@ -8,7 +8,7 @@ goes wrong.
 **How to fill in this file**
 
 - Write your own text in the lines and tables under each grey box.
-- Replace every TODO, and the hint after it, with your own text. A section that still holds a TODO
+- Replace every , and the hint after it, with your own text. A section that still holds a 
   counts as not filled in.
 - Delete a line or a table row that you do not use.
 - The grey boxes are guidance. The course's checks do not read them, so you may keep them or delete
@@ -42,12 +42,12 @@ first task: reserve a seat at an event.
 
 | Role | Member | Works in a pair with |
 | --- | --- | --- |
-| Releases and repository | Huiying | Ayoub |
-| Content model and data | Oscar | Martha |
-| The informational task | Ayoub | Huiying |
-| The transactional task | Berk | Enes |
-| Design and accessibility | Martha | Oscar |
-| Research and testing | Enes | Berk |
+| Releases and repository | Huiying | Oscar |
+| Content model and data | Oscar | Huiying |
+| The informational task | Martha | Berk |
+| The transactional task | Enes | Ayoub |
+| Design and accessibility | Ayoub | Enes |
+| Research and testing | Berk | Martha |
 
 - **How we share the roles:** As the course's default for our team size
 
@@ -81,7 +81,7 @@ team.
 - **What a role holder decides alone:** Decisions within their own domain
 - **What needs the pair:** Decisions affecting a specific task must be discussed with the pair responsible
 - **What needs the whole team:** Changes to user brief or user task. Important changes to the project
-- **How we settle a disagreement, and when we write a decision record:** We vote. If its a tide, the role holder decides
+- **How we settle a disagreement, and when we write a decision record:** We vote. If it's a tie, the role holder decides
 
 ## When a pull request is done
 
@@ -102,7 +102,8 @@ The author of a pull request merges it when all of this is true:
 - Its AI note is filled in.
 - The starter's checks have finished. The author read what they say, and fixed what a red check found
   when that was possible.
-- A change to the content model has its migration. Only the content-model pair creates migrations.
+- A change to the content model has its migration, made by the member who changes the model. The content-model pair 
+  (Oscar and Huiying) reads the migration before the pull request is merged.
 
 We ask a teammate for a review when the author is not sure of a change.
 
@@ -141,14 +142,14 @@ and update this agreement.
 
 </td></tr></table>
 
-- **What counts as stopping for us:** No answer for two of days, or a task left open after its date
-- **What the pair does first:** The other member talks to them within two day
+- **What counts as stopping for us:** No answer for two days, or a task left open after its date
+- **What the pair does first:** The other member talks to them within two days
 - **What the whole team does next:** If nothing changes in the next 4 days, we write down what happened and share the work again in this file
 - **How we record what happened:** We change this agreement when we share the roles or the work again
 
 ## Agreed by
 
-
+<table width="100%"><tr></tr><tr><td>
 **Guidance.** Write one row per member: their first name or GitHub username, and the date they
 agreed. The date of the meeting where you wrote the agreement is fine. Add a row for each further
 member. Update the agreement when a member leaves or joins, or when the roles change.
