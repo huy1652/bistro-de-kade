@@ -49,7 +49,7 @@ first task: reserve a seat at an event.
 | Design and accessibility | Martha | Oscar |
 | Research and testing | Enes | Berk |
 
-- **How we share the roles:** TODO: "As the course's default for our team size", or how you do it differently, and why
+- **How we share the roles:** As the course's default for our team size
 
 ## How we communicate
 
