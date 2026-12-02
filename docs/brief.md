@@ -1,5 +1,7 @@
 # Project brief
 
+Written by: Martha
+
 The short description of your site: who it is for and what it does. Its reader has never seen your
 site, so write what a stranger needs to understand it. Keep the brief
 to one page; the details belong in `docs/requirements.md`.
@@ -30,10 +32,10 @@ made-up city library. It runs author talks, a reading group and story hours for 
 
 </td></tr></table>
 
-- **The promise:** TODO: [Your service] helps [who] to [do what], so that [what the organisation gets].
-- **Who runs it:** TODO:
-- **What it offers:** TODO:
-- **Real or made up:** TODO:
+- **The promise:** Bistro De Kade helps local diners to reserve a table online and check allergen-friendly dishes in advance, so that the kitchen knows how many guests are coming each evening.
+- **Who runs it:** Bistro De Kade is a neighbourhood bistro on the quay in Ghent, run by a small team.
+- **What it offers:** Dinners from Wednesday to Sunday.
+- **Real or made up:** Made up.
 
 ## Its users
 
@@ -53,17 +55,18 @@ count them at two events.
 
 | Kind of user | What they come to do | What they have when it is done |
 | --- | --- | --- |
-| TODO: | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
+| A local diner | Reserves a table for a Friday evening | A saved reservation and an honest confirmation of the evening, time and number of guests |
+| A guest with a food allergy | Checks the menu before coming | The dishes of a course that are free from their allergen |
+| The bistro's host | Opens the reservations of an evening in /admin to plan the tables | The number of reservations and guests for that evening |
 
 | Comparable site (its address) | Date we looked | One thing we learned from it |
 | --- | --- | --- |
-| TODO: | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
+| https://www.thefork.be | 2026-12-02 | It shows free times as buttons before asking for any details. |
+| https://www.opentable.com | 2026-12-02 | It asks for the number of guests first. |
 
 | What we do not know yet | How and when we will find out |
 | --- | --- |
-| TODO: | TODO: |
+| How many guests come without a reservation | We will ask a restaurant owner we know during the next two weeks. |
 
 ## The two tasks, ranked
 
@@ -88,16 +91,16 @@ tells the library how many people are coming.
 
 </td></tr></table>
 
-1. **Task 1 (the primary task):** TODO: the task, as an action
-   - **Type:** TODO: informational, transactional, application or platform
-   - **Outcome:** TODO: what the user has when it is done
-   - **When it fails:** TODO: what users lose
-2. **Task 2:** TODO: the task, as an action
-   - **Type:** TODO: informational, transactional, application or platform
-   - **Outcome:** TODO: what the user has when it is done
-   - **When it fails:** TODO: what users lose
+1. **Task 1 (the primary task):** Reserve a table for an evening and time that still has a free table.
+   - **Type:** Transactional
+   - **Outcome:** The reservation is saved and the user sees an honest confirmation.
+   - **When it fails:** The kitchen does not know how many guests are coming.
+2. **Task 2:** Find dishes on the menu for a course that are free from a specific allergen.
+   - **Type:** Informational
+   - **Outcome:** The user knows which dishes of that course they can eat.
+   - **When it fails:** A user with an allergy must call the bistro.
 
-**Why task 1 must work first:** TODO: two or three sentences
+**Why task 1 must work first:** Reservations are the only way the kitchen learns how many guests are coming each evening, and that is what the bistro needs from the site. When task 2 fails, a user with an allergy can still call the bistro, but nothing replaces a reservation that was lost.
 
 ## Constraints
 
@@ -114,7 +117,7 @@ people, time and budget. If you have nothing to add, write "None".
 - Test data only: made-up names, e-mail addresses and bookings, never real personal data.
 - No payments.
 - Free plans only.
-- TODO: add any other constraint your project has, or write "None".
+- The team has six students and about ten weeks; no budget.
 
 ## Not in this version
 
@@ -131,5 +134,6 @@ events are full more than a week before they take place.
 
 | Left out | Why | We look at it again when |
 | --- | --- | --- |
-| TODO: | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
+| Online payment | The project allows no payments, and guests pay at the table. | Guests who reserve and do not come cost the bistro more than one table a week. |
+| A waiting list for full evenings | We found no need for one yet. | Evenings are fully booked more than a week ahead. |
+| A confirmation e-mail | The confirmation on screen is enough for now, and sending e-mail needs a mail service. | Task 1 works and users in our tests say they need the details of their reservation afterwards. |
