@@ -288,7 +288,7 @@ export interface TimeSlot {
   clinic: number | Clinic;
   startsAt: string;
   /**
-   * How many bicycles can be booked in this time slot. The clinic takes 2.
+   * How many tables can be booked in this time slot.
    */
   places: number;
   label?: string | null;
@@ -313,6 +313,7 @@ export interface Booking {
   name: string;
   email: string;
   note?: string | null;
+  groupSize?: number | null;
   /**
    * The member who was logged in when they booked (members' area only).
    */
@@ -614,6 +615,7 @@ export interface BookingsSelect<T extends boolean = true> {
   name?: T;
   email?: T;
   note?: T;
+  groupSize?: T;
   member?: T;
   requestId?: T;
   updatedAt?: T;

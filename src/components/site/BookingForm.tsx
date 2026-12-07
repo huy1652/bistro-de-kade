@@ -138,6 +138,14 @@ export function BookingForm(props: BookingFormProps) {
         </div>
 
         <div className="grid gap-2">
+          <Label htmlFor="groupSize">
+            Number of guests <span className="font-normal text-ink-soft">(optional)</span>
+          </Label>
+          <Input id="groupSize" name="groupSize" type="number" inputMode="numeric" min={1} max={8} defaultValue={values.groupSize} className="scroll-mt-16" {...problem('groupSize')} />
+          {errors.groupSize && <FieldError id="groupSize-error">{errors.groupSize}</FieldError>}
+        </div>
+
+        <div className="grid gap-2">
           <Label htmlFor="note">
             Note <span className="font-normal text-ink-soft">(optional)</span>
           </Label>
