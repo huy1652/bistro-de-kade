@@ -33,7 +33,7 @@ export const CAMPUS_CYCLE = {
   // (src/globals/SiteFacts.ts): every page that shows them reads them from there.
   place: 'Voorbeeldkade 12, 9000 Gent',
   email: 'info@bistrodekade.example',
-  pricingRule: 'Tools, a tutor and standard parts are included. Bring your own parts and pay EUR 5 less per bicycle.',
+  pricingRule: 'No deposit: you pay at the restaurant.',
   // The clinic is NOT in the seed: you add it yourself in /admin (a later exercise in the course asks
   // you to add it), with its time slots. These are the agreed facts for it: Saturday 15:00 to 17:00,
   // four 30-minute slots, two bicycles per slot.
