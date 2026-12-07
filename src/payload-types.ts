@@ -74,6 +74,8 @@ export interface Config {
     clinics: Clinic;
     timeSlots: TimeSlot;
     bookings: Booking;
+    dishes: Dish;
+    allergens: Allergen;
     throttle: Throttle;
     members: Member;
     'payload-kv': PayloadKv;
@@ -88,6 +90,9 @@ export interface Config {
     timeSlots: {
       bookings: 'bookings';
     };
+    allergens: {
+      dishes: 'dishes';
+    };
   };
   collectionsSelect: {
     users: UsersSelect<false> | UsersSelect<true>;
@@ -96,6 +101,8 @@ export interface Config {
     clinics: ClinicsSelect<false> | ClinicsSelect<true>;
     timeSlots: TimeSlotsSelect<false> | TimeSlotsSelect<true>;
     bookings: BookingsSelect<false> | BookingsSelect<true>;
+    dishes: DishesSelect<false> | DishesSelect<true>;
+    allergens: AllergensSelect<false> | AllergensSelect<true>;
     throttle: ThrottleSelect<false> | ThrottleSelect<true>;
     members: MembersSelect<false> | MembersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
@@ -348,6 +355,48 @@ export interface Member {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "dishes".
+ */
+export interface Dish {
+  id: number;
+  title: string;
+  /**
+   * The last part of the web address, for example repair-a-puncture. Use lowercase letters, digits and hyphens.
+   */
+  slug: string;
+  description: string;
+  /**
+   * Price in euro, for example 14.5
+   */
+  price: number;
+  course: 'starter' | 'main' | 'dessert';
+  photo?: (number | null) | Media;
+  allergens?: (number | Allergen)[] | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "allergens".
+ */
+export interface Allergen {
+  id: number;
+  name: string;
+  /**
+   * The last part of the web address, for example repair-a-puncture. Use lowercase letters, digits and hyphens.
+   */
+  slug: string;
+  description?: string | null;
+  dishes?: {
+    docs?: (number | Dish)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "throttle".
  */
 export interface Throttle {
@@ -403,6 +452,14 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'bookings';
         value: number | Booking;
+      } | null)
+    | ({
+        relationTo: 'dishes';
+        value: number | Dish;
+      } | null)
+    | ({
+        relationTo: 'allergens';
+        value: number | Allergen;
       } | null)
     | ({
         relationTo: 'throttle';
@@ -559,6 +616,33 @@ export interface BookingsSelect<T extends boolean = true> {
   note?: T;
   member?: T;
   requestId?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "dishes_select".
+ */
+export interface DishesSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  description?: T;
+  price?: T;
+  course?: T;
+  photo?: T;
+  allergens?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "allergens_select".
+ */
+export interface AllergensSelect<T extends boolean = true> {
+  name?: T;
+  slug?: T;
+  description?: T;
+  dishes?: T;
   updatedAt?: T;
   createdAt?: T;
 }
