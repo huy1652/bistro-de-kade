@@ -1,6 +1,6 @@
 // The "page not found" page (error 404): shown when an address has no page behind it, for example a
-// mistyped link or a record that was removed. It says what happened in plain words and offers the
-// two most useful ways on, instead of leaving the user stuck.
+// mistyped link or a record that was removed. It says what happened in plain words and offers a way
+// back to the home page, instead of leaving the user stuck.
 import { ButtonLink } from '@/components/site/ButtonLink'
 import { PageTitle } from '@/components/site/PageTitle'
 import { SITE_NAME } from '@/content/campus-cycle'
@@ -11,13 +11,9 @@ export default function NotFound() {
       {/* React puts this <title> in the page's <head>: the browser tab says what happened too. This page
           gets no title from the layout, so it adds the site's name itself. */}
       <title>{`Page not found · ${SITE_NAME}`}</title>
-      <PageTitle
-        title="We could not find that page"
-        intro="The link may be mistyped, or the page was moved or removed. Try one of these instead:"
-      />
+      <PageTitle title="Page not found" intro="The link may be mistyped, or the page was moved or removed." />
       <div className="flex flex-wrap gap-3 px-6 sm:px-10 lg:px-14">
-        <ButtonLink href="/">Go to the home page</ButtonLink>
-        <ButtonLink href="/reserve" variant="secondary">See the repair clinic</ButtonLink>
+        <ButtonLink href="/">Back to the home page</ButtonLink>
       </div>
     </div>
   )

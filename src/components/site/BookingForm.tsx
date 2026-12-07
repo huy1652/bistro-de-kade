@@ -1,12 +1,12 @@
 'use client'
 
-// What this is: the clinic's booking form: choose a time, give a name and an e-mail address, add a
-// note if you like, and press "Book this slot". It runs in the browser ('use client'), so it can show
-// "Saving your booking…" while the server works and point at the problems when a booking was not
+// What this is: the evening's reservation form: choose a time, give a name and an e-mail address, add a
+// note if you like, and press "Reserve this table". It runs in the browser ('use client'), so it can show
+// "Saving your reservation…" while the server works and point at the problems when a booking was not
 // saved. The checks and the save happen on the server: src/tasks/book-slot/ (see its README.md).
 //
 // What happens when the user presses the button:
-//   - the button says "Saving your booking…" and cannot be pressed again until the answer is back;
+//   - the button says "Saving your reservation…" and cannot be pressed again until the answer is back;
 //   - saved: the server opens the confirmation page;
 //   - not saved: the form comes back with everything the user typed, a box at the top that says what
 //     went wrong (the keyboard focus moves to it), and a message under each field with a problem;
@@ -149,7 +149,7 @@ export function BookingForm(props: BookingFormProps) {
           <Label htmlFor="note">
             Note <span className="font-normal text-ink-soft">(optional)</span>
           </Label>
-          <p id="note-hint" className="text-ink-soft">For example, what is wrong with your bicycle. At most 500 characters.</p>
+          <p id="note-hint" className="text-ink-soft">For example, allergies or wishes, for example a high chair. At most 500 characters.</p>
           <Textarea
             id="note"
             name="note"

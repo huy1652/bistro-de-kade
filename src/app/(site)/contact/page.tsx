@@ -1,7 +1,7 @@
 // The Contact page. This folder wins over [slug] for /contact, so this file shows it.
 // It is the Contact record from the Pages collection, shown like every plain page, plus the e-mail
 // address and the place from the Site facts global: both are kept once, in /admin, and change here
-// (and on the workshop pages) the moment an editor saves them.
+// (and on the evenings' pages) the moment an editor saves them.
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { getPayload } from 'payload'
@@ -38,6 +38,17 @@ export default async function ContactPage() {
           <dd className="min-w-0 [overflow-wrap:anywhere]">{facts.place}</dd>
         </dl>
       )}
+      {/* The map: OpenStreetMap's own embed, from openstreetmap.org (Share, then HTML). The title says
+          what the frame shows; the link below opens the same map for people who cannot use the frame. */}
+      <iframe
+        title="Map: where to find Bistro De Kade"
+        src="https://www.openstreetmap.org/export/embed.html?bbox=3.7150%2C51.0515%2C3.7275%2C51.0570&layer=mapnik&marker=51.0543%2C3.7212"
+        loading="lazy"
+        className="h-80 w-full max-w-(--container-reading) rounded-frame border border-line"
+      />
+      <p>
+        <a href="https://www.openstreetmap.org/?mlat=51.0543&mlon=3.7212#map=17/51.0543/3.7212">Open the map on its own page</a>
+      </p>
     </PlainPage>
   )
 }

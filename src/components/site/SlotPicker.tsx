@@ -1,5 +1,5 @@
 // What this is: the "Choose a time" part of the booking form: one radio button per time slot, with
-// its date and time and how many places are left. A full slot stays in the list, so the user sees it
+// its date and time and how many tables are left. A full slot stays in the list, so the user sees it
 // exists, but it cannot be chosen, and it says "Full" in words (not only in a colour).
 //
 // How it shows the slots: `slots.map(...)` makes one list item per slot. Any list of records is shown

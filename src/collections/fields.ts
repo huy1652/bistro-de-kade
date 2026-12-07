@@ -3,12 +3,12 @@
 import type { Field, NumberFieldSingleValidation, TextFieldSingleValidation } from 'payload'
 import { text } from 'payload/shared'
 
-// Lowercase letters and digits, in groups joined by single hyphens: "repair-a-puncture", "gears-2".
+// Lowercase letters and digits, in groups joined by single hyphens: "friday-dinner", "gears-2".
 export const SLUG_FORMAT = /^[a-z0-9]+(-[a-z0-9]+)*$/
 
 const slugFormat: TextFieldSingleValidation = (value, options) => {
   if (value && !SLUG_FORMAT.test(value)) {
-    return 'Use only lowercase letters, digits and hyphens, for example repair-a-puncture.'
+    return 'Use only lowercase letters, digits and hyphens, for example friday-dinner.'
   }
   // Payload's own text check still runs, so an empty slug still gets the usual "required" message.
   return text(value, options)
@@ -23,7 +23,7 @@ export const slug: Field = {
   index: true,
   validate: slugFormat,
   admin: {
-    description: 'The last part of the web address, for example repair-a-puncture. Use lowercase letters, digits and hyphens.',
+    description: 'The last part of the web address, for example friday-dinner. Use lowercase letters, digits and hyphens.',
   },
 }
 

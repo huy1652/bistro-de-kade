@@ -89,7 +89,7 @@ export const PAGES = [
     title: 'Bistro De Kade',
     slug: 'home',
     // No word about the clinic's times here: it is not in the seed, and until you add it the home page
-    // says "The repair clinic opens soon".
+    // says "Reservations open soon".
     intro:
       'Bistro De Kade is a neighbourhood bistro on the quay in Ghent, open for dinner from Wednesday to Sunday. Reserve a table and check the menu for dishes free from your allergen.',
     // No body: everything else on the home page comes from its own record: the clinic, and the pricing
