@@ -2,6 +2,8 @@ For teams; a learner working alone can delete this file.
 
 # Content and structure
 
+Written by: Huiying
+
 What content your site holds and how it is organised. It is read by everyone who adds a page or a
 field, so the site keeps one structure.
 
@@ -42,8 +44,12 @@ list and each event's page. Status: checked.
 
 | Content | User question | Source | Kept up to date by (a role) | Pages | Status |
 | --- | --- | --- | --- | --- | --- |
-| TODO: | TODO: | TODO: | TODO: | TODO: | TODO: to write, written or checked |
-| TODO: | TODO: | TODO: | TODO: | TODO: | TODO: |
+| Dishes: title, description, price, course and photo | What can I eat here, and what does it cost? | The bistro's made-up menu card | Content model and data, in `/admin` | Home, Menu, each dish's page, each allergen's page | written |
+| Allergens: name and description, and the dishes that contain each one | Which dishes can I eat with my allergy? | The made-up allergen list for each dish on the menu card | Content model and data, in `/admin` | Allergens, each allergen's page, each dish's page, Menu (filter) | written |
+| Evenings with opening hours: day, start time and end time | On which evenings is the bistro open, and until when? | The bistro's made-up opening hours: Wednesday to Sunday | Content model and data, in `/admin` | Home, Reserve, each evening's page, Contact | written |
+| Time slots with free tables | At what time is there still a free table? | The made-up number of tables per time slot | Content model and data, in `/admin` | Each evening's page | written |
+| Reservations: name, e-mail address, number of guests and a note | Is my table reserved? (for the host: how many guests are coming tonight?) | The reservations users send through the form; test data only | Content model and data, in `/admin` | Each evening's page (free tables), the confirmation page, `/admin` | written |
+| Privacy text | What happens to the name and e-mail address I give? | The project's own rules: test data only, no real personal data | Content model and data, in `/admin` | Privacy | written |
 
 ## Content model
 
@@ -53,6 +59,7 @@ list and each event's page. Status: checked.
 - each collection with its fields. Your model has at least four collections of your own topic;
   users, media and pages do not count;
 - each relation between two collections: one-to-many or many-to-many;
+- The collections evenings, time slots and bookings are the starter's collections under our own labels (recipe R5); dishes and allergens are new. Our teacher confirmed that the renamed starter collections count as collections of our own topic.
 - your one many-to-many relation, and the page that shows it from each side;
 - a picture of your drawing. A photo of a paper drawing is fine.
 
@@ -67,20 +74,26 @@ event's page lists its speakers, and each speaker's page lists their events.
 
 </td></tr></table>
 
+Evenings, time slots and bookings are the starter's collections, which we renamed and changed
+(recipe R5). Dishes and allergens are new collections.
+
 | Collection | Its fields |
 | --- | --- |
-| TODO: | TODO: |
-| TODO: | TODO: |
-| TODO: | TODO: |
-| TODO: | TODO: |
+| `dishes` | title, slug, description, price, course, photo, allergens |
+| `allergens` | name, slug, description, dishes (a join field: the dishes that contain this allergen) |
+| `clinics`, shown as "Evenings" in `/admin` | name, slug, day, startTime, endTime, summary |
+| `timeSlots` | clinic, startsAt, places (the number of tables) |
+| `bookings` | timeSlot, name, email, note, groupSize (the number of guests) |
 
 | Relation between | One-to-many or many-to-many |
 | --- | --- |
-| TODO: two collections | TODO: |
-| TODO: two collections | TODO: |
+| Dishes and allergens | many-to-many |
+| Evenings and time slots | one-to-many: each time slot belongs to one evening |
+| Time slots and bookings | one-to-many: each booking is for one time slot |
 
-- **Our many-to-many:** TODO: the two collections, and the page that shows it from each side
-- **Our drawing:** TODO: the line that shows the picture
+- **Our many-to-many:** dishes and allergens. Each dish's page (`/menu/[slug]`) lists the allergens
+  of that dish, and each allergen's page (`/allergens/[slug]`) lists the dishes with that allergen.
+- **Our drawing:** ![Our content model](content-model.jpg)
 
 ## Sitemap
 
@@ -98,14 +111,21 @@ event's page (`/events/<slug>`), which shows the seats left and the reservation 
 
 | Page | Address | Its job | Leads to |
 | --- | --- | --- | --- |
-| TODO: | TODO: | TODO: | TODO: |
-| TODO: | TODO: | TODO: | TODO: |
+| Home | `/` | Says what the bistro is and when it is open, and points to reserving and the menu | Menu, Allergens, Reserve, About, Contact |
+| Menu | `/menu` | Lists the dishes per course, with a filter by course and "Free from" an allergen | Each dish's page |
+| Dish | `/menu/[slug]` | Shows one dish: description, price, photo and its allergens | Each allergen's page, Reserve |
+| Allergens | `/allergens` | Lists the allergens | Each allergen's page |
+| Allergen | `/allergens/[slug]` | Explains one allergen and lists the dishes with that allergen | Each dish's page |
+| Reserve | `/reserve` | Lists the evenings the bistro is open | Each evening's page |
+| Evening | `/reserve/[slug]` | Shows the time slots with free tables and the reservation form | The confirmation page |
+| About | `/about` | Tells who runs the bistro and what it offers | Reserve, Contact |
+| Contact | `/contact` | Gives the address, opening hours and a map | Reserve |
 
 | Page that does not count | Address |
 | --- | --- |
-| The confirmation page | TODO: |
-| The privacy page | TODO: |
-| The not-found page | TODO: what a user sees at an address that does not exist |
+| The confirmation page | `/reserve/[slug]/booked` |
+| The privacy page | `/privacy` |
+| The not-found page | Any unknown address, such as `/does-not-exist`, shows "page not found" with a link to the home page |
 
 ## Navigation labels
 
@@ -119,8 +139,13 @@ users use, and give your reason where a choice was not obvious.
 
 </td></tr></table>
 
-- **The words in our main menu:** TODO: in the order they appear
-- **Why users will understand these words:** TODO:
+- **The words in our main menu:** "Home", "Menu", "Allergens", "Reserve", "About". "Contact" and
+  "Privacy" are in the footer.
+- **Why users will understand these words:** guests ask for "the menu" and say they want to
+  "reserve a table", so we use those words rather than "Dishes" or "Bookings". "Allergens" is the
+  word restaurants print on their menus, and a guest with an allergy looks for it. "About" is the
+  usual word on a restaurant site for who runs it. We put "Contact" in the footer because guests
+  look there for the address and phone number.
 
 ## Each user task, step by step
 
@@ -140,14 +165,22 @@ steps on the live site without asking you.
 
 </td></tr></table>
 
-**Task 1:** TODO: the name of your primary task
+**Task 1:** Reserve a table
 
-1. TODO: the page, what the user does, and what they see next
-2. TODO: the next step
-3. TODO: the last step, which is the outcome of the task
+1. On the home page, the user chooses "Reserve" in the menu.
+2. The Reserve page lists the evenings the bistro is open. The user chooses "Friday dinner".
+3. The evening's page shows its times, each with the number of "tables left", and the reservation
+   form. The user chooses a time that still shows tables left.
+4. The user fills in a name, an e-mail address and the number of guests, and chooses
+   **Reserve this table**.
+5. The confirmation page says: "Your table is reserved. This is a practice project: use made-up
+   details."
 
-**Task 2:** TODO: the name of your second task
+**Task 2:** Find a dish free from an allergen
 
-1. TODO: the page, what the user does, and what they see next
-2. TODO: the next step
-3. TODO: the last step, which is the outcome of the task
+1. On the home page, the user chooses "Menu" in the menu.
+2. The Menu page lists the dishes. The user chooses the course "Main" and "Free from: Gluten", and
+   chooses **Show dishes**.
+3. The Menu page shows only the main courses without gluten. The user opens a dish.
+4. The dish's page shows its description, price and the list of its allergens, so the user can see
+   that gluten is not one of them.
