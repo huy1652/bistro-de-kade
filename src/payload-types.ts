@@ -71,12 +71,11 @@ export interface Config {
     users: User;
     media: Media;
     pages: Page;
-    topics: Topic;
-    workshops: Workshop;
     clinics: Clinic;
     timeSlots: TimeSlot;
     bookings: Booking;
-    repairs: Repair;
+    dishes: Dish;
+    allergens: Allergen;
     throttle: Throttle;
     members: Member;
     'payload-kv': PayloadKv;
@@ -85,26 +84,25 @@ export interface Config {
     'payload-migrations': PayloadMigration;
   };
   collectionsJoins: {
-    topics: {
-      workshops: 'workshops';
-    };
     clinics: {
       timeSlots: 'timeSlots';
     };
     timeSlots: {
       bookings: 'bookings';
     };
+    allergens: {
+      dishes: 'dishes';
+    };
   };
   collectionsSelect: {
     users: UsersSelect<false> | UsersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     pages: PagesSelect<false> | PagesSelect<true>;
-    topics: TopicsSelect<false> | TopicsSelect<true>;
-    workshops: WorkshopsSelect<false> | WorkshopsSelect<true>;
     clinics: ClinicsSelect<false> | ClinicsSelect<true>;
     timeSlots: TimeSlotsSelect<false> | TimeSlotsSelect<true>;
     bookings: BookingsSelect<false> | BookingsSelect<true>;
-    repairs: RepairsSelect<false> | RepairsSelect<true>;
+    dishes: DishesSelect<false> | DishesSelect<true>;
+    allergens: AllergensSelect<false> | AllergensSelect<true>;
     throttle: ThrottleSelect<false> | ThrottleSelect<true>;
     members: MembersSelect<false> | MembersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
@@ -251,77 +249,6 @@ export interface Page {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "topics".
- */
-export interface Topic {
-  id: number;
-  name: string;
-  /**
-   * The last part of the web address, for example repair-a-puncture. Use lowercase letters, digits and hyphens.
-   */
-  slug: string;
-  description?: string | null;
-  workshops?: {
-    docs?: (number | Workshop)[];
-    hasNextPage?: boolean;
-    totalDocs?: number;
-  };
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "workshops".
- */
-export interface Workshop {
-  id: number;
-  title: string;
-  /**
-   * The last part of the web address, for example repair-a-puncture. Use lowercase letters, digits and hyphens.
-   */
-  slug: string;
-  level: 'beginner' | 'intermediate';
-  day: 'Monday' | 'Tuesday' | 'Wednesday' | 'Thursday' | 'Friday' | 'Saturday' | 'Sunday';
-  /**
-   * Use the 24-hour clock, for example 18:30.
-   */
-  startTime: string;
-  /**
-   * Use the 24-hour clock, for example 20:00. Leave empty if the workshop has none.
-   */
-  endTime?: string | null;
-  /**
-   * Only for a workshop with no end time that must be over by a certain time. Use the 24-hour clock, for example 15:00. Pages show "ends by 15:00".
-   */
-  latestEnd?: string | null;
-  price: number;
-  /**
-   * The largest number of people in one workshop.
-   */
-  groupSize: number;
-  summary: string;
-  description?: {
-    root: {
-      type: string;
-      children: {
-        type: any;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  } | null;
-  image?: (number | null) | Media;
-  topics?: (number | Topic)[] | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "clinics".
  */
 export interface Clinic {
@@ -361,7 +288,7 @@ export interface TimeSlot {
   clinic: number | Clinic;
   startsAt: string;
   /**
-   * How many bicycles can be booked in this time slot. The clinic takes 2.
+   * How many tables can be booked in this time slot.
    */
   places: number;
   label?: string | null;
@@ -386,6 +313,7 @@ export interface Booking {
   name: string;
   email: string;
   note?: string | null;
+  groupSize?: number | null;
   /**
    * The member who was logged in when they booked (members' area only).
    */
@@ -428,13 +356,43 @@ export interface Member {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "repairs".
+ * via the `definition` "dishes".
  */
-export interface Repair {
+export interface Dish {
+  id: number;
+  title: string;
+  /**
+   * The last part of the web address, for example repair-a-puncture. Use lowercase letters, digits and hyphens.
+   */
+  slug: string;
+  description: string;
+  /**
+   * Price in euro, for example 14.5
+   */
+  price: number;
+  course: 'starter' | 'main' | 'dessert';
+  photo?: (number | null) | Media;
+  allergens?: (number | Allergen)[] | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "allergens".
+ */
+export interface Allergen {
   id: number;
   name: string;
-  price: number;
+  /**
+   * The last part of the web address, for example repair-a-puncture. Use lowercase letters, digits and hyphens.
+   */
+  slug: string;
   description?: string | null;
+  dishes?: {
+    docs?: (number | Dish)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
   updatedAt: string;
   createdAt: string;
 }
@@ -485,14 +443,6 @@ export interface PayloadLockedDocument {
         value: number | Page;
       } | null)
     | ({
-        relationTo: 'topics';
-        value: number | Topic;
-      } | null)
-    | ({
-        relationTo: 'workshops';
-        value: number | Workshop;
-      } | null)
-    | ({
         relationTo: 'clinics';
         value: number | Clinic;
       } | null)
@@ -505,8 +455,12 @@ export interface PayloadLockedDocument {
         value: number | Booking;
       } | null)
     | ({
-        relationTo: 'repairs';
-        value: number | Repair;
+        relationTo: 'dishes';
+        value: number | Dish;
+      } | null)
+    | ({
+        relationTo: 'allergens';
+        value: number | Allergen;
       } | null)
     | ({
         relationTo: 'throttle';
@@ -626,39 +580,6 @@ export interface PagesSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "topics_select".
- */
-export interface TopicsSelect<T extends boolean = true> {
-  name?: T;
-  slug?: T;
-  description?: T;
-  workshops?: T;
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "workshops_select".
- */
-export interface WorkshopsSelect<T extends boolean = true> {
-  title?: T;
-  slug?: T;
-  level?: T;
-  day?: T;
-  startTime?: T;
-  endTime?: T;
-  latestEnd?: T;
-  price?: T;
-  groupSize?: T;
-  summary?: T;
-  description?: T;
-  image?: T;
-  topics?: T;
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "clinics_select".
  */
 export interface ClinicsSelect<T extends boolean = true> {
@@ -694,6 +615,7 @@ export interface BookingsSelect<T extends boolean = true> {
   name?: T;
   email?: T;
   note?: T;
+  groupSize?: T;
   member?: T;
   requestId?: T;
   updatedAt?: T;
@@ -701,12 +623,28 @@ export interface BookingsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "repairs_select".
+ * via the `definition` "dishes_select".
  */
-export interface RepairsSelect<T extends boolean = true> {
-  name?: T;
-  price?: T;
+export interface DishesSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
   description?: T;
+  price?: T;
+  course?: T;
+  photo?: T;
+  allergens?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "allergens_select".
+ */
+export interface AllergensSelect<T extends boolean = true> {
+  name?: T;
+  slug?: T;
+  description?: T;
+  dishes?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -792,11 +730,11 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
 export interface SiteFact {
   id: number;
   /**
-   * Shown on the home page and on every workshop page.
+   * Shown on the home page.
    */
   pricingRule: string;
   /**
-   * Where the workshops and the clinic are. Shown on the Contact page and on every workshop page.
+   * Where the clinic is. Shown on the Contact page and on the clinic page.
    */
   place: string;
   /**
