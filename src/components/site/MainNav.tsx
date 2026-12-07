@@ -15,18 +15,20 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { cn } from '@/lib/utils'
 
+// Contact and Privacy are in the footer (Footer.tsx), where guests look for the address.
 const LINKS = [
   { href: '/', label: 'Home' },
-  { href: '/reserve', label: 'Repair clinic' },
+  { href: '/menu', label: 'Menu' },
+  { href: '/allergens', label: 'Allergens' },
+  { href: '/reserve', label: 'Reserve' },
   { href: '/about', label: 'About' },
-  { href: '/contact', label: 'Contact' },
 ]
 
 const ACCOUNT_LINK = { href: '/account', label: 'My bookings' }
 const LOGIN_LINK = { href: '/account/login', label: 'Log in' }
 
 // "page": this exact page is open. "true": a page inside this part of the site is open, for example
-// one clinic's page under Repair clinic.
+// a dish's page (/menu/<slug>) under Menu, or an allergen's page (/allergens/<slug>) under Allergens.
 function currentFor(href: string, pathname: string): 'page' | 'true' | undefined {
   if (pathname === href) return 'page'
   if (href === '/') return undefined
