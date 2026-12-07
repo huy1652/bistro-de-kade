@@ -1,5 +1,5 @@
-// One clinic's page, /reserve/<slug>: example task 2, "book a clinic slot". It shows the clinic and
-// the booking form with the time slots that have not started yet and their places left.
+// One evening's page, /reserve/<slug>: our task 1, "reserve a table". It shows the evening and the
+// reservation form with the time slots that have not started yet and their tables left.
 // The checks and the save are in src/tasks/book-slot/ (see its README.md).
 //
 // Bookings are private: this page reads only HOW MANY bookings each slot has, never a name or an
@@ -14,15 +14,12 @@ import { BookingForm } from '@/components/site/BookingForm'
 import { Notice } from '@/components/site/Notice'
 import { PageTitle } from '@/components/site/PageTitle'
 import { ParentLink } from '@/components/site/ParentLink'
-import { formatSlotTime, formatWhen, imageFrom } from '@/lib/format'
+import { formatSlotTime, formatWhen } from '@/lib/format'
 import { membersAreaOn, signedInMember } from '@/lib/membersArea'
 import config from '@/payload.config'
 
 export const dynamic = 'force-dynamic'
 
-// The clinic's picture, from the media library (the seed uploads it). To use another one, upload it
-// in /admin and put its file name here.
-const CLINIC_IMAGE = 'clinic-tools'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -41,7 +38,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ClinicPage({ params }: Props) {
   const clinic = await findClinic((await params).slug)
-  // No clinic with this slug: the "not found" page, which explains and offers a way on.
+  // No evening with this slug: the "not found" page, which explains and offers a way on.
   if (!clinic) notFound()
   const payload = await getPayload({ config })
 
@@ -80,7 +77,6 @@ export default async function ClinicPage({ params }: Props) {
   }))
   const allFull = slots.length > 0 && slots.every((slot) => slot.placesLeft === 0)
 
-  const picture = (await payload.find({ collection: 'media', where: { filename: { contains: CLINIC_IMAGE } }, limit: 1 })).docs[0]
   // The place, from the Site facts global (src/globals/SiteFacts.ts).
   const facts = await payload.findGlobal({ slug: 'site-facts', depth: 0 })
 
@@ -92,11 +88,10 @@ export default async function ClinicPage({ params }: Props) {
 
   return (
     <article className="pb-6">
-      <ParentLink href="/reserve" label="Repair clinic" current={clinic.name} />
+      <ParentLink href="/reserve" label="Reserve" current={clinic.name} />
       <PageTitle
         title={clinic.name}
-        intro="Choose a time, book it here, and bring your bicycle for a check or a repair."
-        image={imageFrom(picture)}
+        intro="Choose an evening and a time, and reserve your table here."
         className="mt-3 sm:mt-4"
       />
 
@@ -114,24 +109,25 @@ export default async function ClinicPage({ params }: Props) {
               </>
             )}
           </dl>
+          <p>No deposit: you pay at the restaurant.</p>
         </section>
 
         <div className="grid content-start gap-block lg:col-start-1 lg:row-start-1">
           <section aria-labelledby="about" className="grid gap-3">
-            <h2 id="about" className="text-2xl">About the clinic</h2>
+            <h2 id="about" className="text-2xl">About the evening</h2>
             <p className="max-w-(--container-reading)">{clinic.summary}</p>
           </section>
 
           <section aria-labelledby="book" className="framed grid gap-5 p-5 offset-coral sm:p-8">
-            <h2 id="book" className="text-2xl">Book a time slot</h2>
+            <h2 id="book" className="text-2xl">Reserve a table</h2>
             {slots.length === 0 ? (
               <Notice tone="warning" label="No times yet">
-                <p>There are no upcoming time slots yet. Check back soon.</p>
+                <p>There are no times to reserve for this evening yet. Check back soon.</p>
               </Notice>
             ) : allFull ? (
               <Notice tone="warning" label="Fully booked">
-                <p className="font-semibold">Every time slot is full.</p>
-                <p>Check this page again later: a place frees up when someone cancels.</p>
+                <p className="font-semibold">Every time is full.</p>
+                <p>Check this page again later: a table frees up when someone cancels.</p>
               </Notice>
             ) : (
               // The time slots are shown inside the form, by SlotPicker (src/components/site/SlotPicker.tsx).

@@ -24,7 +24,7 @@
 export const SITE_NAME = 'Bistro De Kade'
 
 // The browser tab's title. The home page shows the name alone; every other page gives only its own part
-// (such as "Repair clinic") and Next.js adds " · " and the name after it, so a tab or a bookmark says both
+// (such as "Reserve") and Next.js adds " · " and the name after it, so a tab or a bookmark says both
 // what the page is and which site it belongs to. Used by src/app/(site)/layout.tsx.
 export const SITE_TITLE = { default: SITE_NAME, template: `%s · ${SITE_NAME}` }
 
@@ -54,5 +54,5 @@ export const CAMPUS_CYCLE = {
 export const MADE_UP_DATA_NOTICE = 'This is a practice project: use made-up details; no one will contact you.'
 
 // What the booking confirmation page shows after a booking was saved.
-export const BOOKING_CONFIRMATION = `Your booking is saved. ${MADE_UP_DATA_NOTICE}`
+export const BOOKING_CONFIRMATION = `Your table is reserved. ${MADE_UP_DATA_NOTICE}`
 
