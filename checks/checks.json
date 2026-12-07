@@ -121,6 +121,9 @@
       "path": "/menu"
     },
     {
+      "path": "/allergens"
+    },
+    {
       "path": "/about"
     },
     {
