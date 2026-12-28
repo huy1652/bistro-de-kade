@@ -25,8 +25,10 @@ a seat need to find the building (requirement R4).
 
 </td></tr></table>
 
-- **The question:** TODO: one sentence
-- **The need or requirement behind it:** TODO:
+- **The question:** Do we connect the site to another service, and to which one?
+- **The need or requirement behind it:** Users who reserve a table need to find the bistro on the quay
+  in Ghent (docs/brief.md, What the site is for). The contact page already gives the address and the
+  e-mail address as text.
 
 ## Options considered
 
@@ -52,8 +54,9 @@ no data to anyone, but a user must look up the way in another app.
 
 | Option | What it would give | What it would cost |
 | --- | --- | --- |
-| No integration | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
+| No integration | The address as text only on /contact. It sends no data to anyone and needs no account. | A user must look up the way in another app. |
+| An OpenStreetMap map | A map with a marker on /contact (recipe R11), and a link to the same map on its own page. No account and no key. | OpenStreetMap receives the user's internet (IP) address when the map loads, and our privacy page must say so. |
+| A booking calendar (Cal.com) | A second way to book a time. | It needs an account, and next to our own reservation form a second booking tool would confuse users. |
 
 ## The decision
 
@@ -70,10 +73,15 @@ laptop: the map shows the marker on the library.
 
 </td></tr></table>
 
-- **We chose:** TODO:
-- **What we installed, and where its settings are:** TODO:
-- **How we checked that it does what we expected:** TODO:
-- **Who took part in the decision:** TODO:
+- **We chose:** an OpenStreetMap map on /contact (recipe R11).
+- **What we installed, and where its settings are:** the `<iframe>` in
+  `src/app/(site)/contact/page.tsx`, with the title "Map: where to find Bistro De Kade", and the link
+  "Open the map on its own page" under it. Its settings are the `bbox` and `marker` numbers in its
+  address. No account and no key.
+- **How we checked that it does what we expected:** on 28 December 2026 we opened /contact on the live
+  site on a phone and on a laptop: the map shows the marker, and the link "Open the map on its own
+  page" under it works.
+- **Who took part in the decision:** Berk, Enes, Martha, Huiying, Ayoub and Oscar.
 
 ## Why
 
@@ -88,8 +96,11 @@ us how many users would look at a map.
 
 </td></tr></table>
 
-- **Why we chose it:** TODO: each reason with what you checked
-- **What this evidence cannot tell us:** TODO:
+- **Why we chose it:** The map needs no account and no key, and it shows the way to the bistro on the
+  page where users look for the address; we read OpenStreetMap's tile usage policy and privacy policy.
+  We did not choose Cal.com, because our reservation form already does the booking: a second booking
+  tool would confuse users and needs an account.
+- **What this evidence cannot tell us:** how many users look at the map.
 
 ## Consequences
 
@@ -103,12 +114,17 @@ privacy page says so. When the service is down, the page still shows the address
 
 </td></tr></table>
 
-- **The accounts it needs, and its cost in money and in time:** TODO:
-- **Who maintains it:** TODO:
-- **What we give up:** TODO:
-- **How we could leave the service later:** TODO:
-- **The personal data that leaves our site, and whether it needs a cookie banner:** TODO:
-- **What happens to our site when the service is down:** TODO:
+- **The accounts it needs, and its cost in money and in time:** no account and no key; the time to change the `bbox` and `marker` numbers when the place changes.
+- **Who maintains it:** our team: the `bbox` and `marker` numbers in `src/app/(site)/contact/page.tsx`.
+- **What we give up:** a booking calendar from another service: the reservation form stays the only way
+  to book.
+- **How we could leave the service later:** remove the `<iframe>` and the link under it from
+  `src/app/(site)/contact/page.tsx`, and the sentence about the map from the privacy page.
+- **The personal data that leaves our site, and whether it needs a cookie banner:** OpenStreetMap
+  receives the user's internet (IP) address when the map loads; our privacy page says so. No cookie
+  banner is needed for this embed.
+- **What happens to our site when the service is down:** the address and the e-mail address are still
+  shown as text above the map.
 
 ## Facts read on
 
@@ -123,7 +139,8 @@ limits change, so the date tells the next reader how old the facts are. Add a ro
 
 | Page | Its link | Read on |
 | --- | --- | --- |
-| TODO: | TODO: | TODO: date |
+| OpenStreetMap Foundation: Tile Usage Policy | https://operations.osmfoundation.org/policies/tiles/ | 28 December 2026 |
+| OpenStreetMap Foundation: Privacy Policy | https://osmfoundation.org/wiki/Privacy_Policy | 28 December 2026 |
 
 ## Review when
 
@@ -136,4 +153,4 @@ enough.
 
 </td></tr></table>
 
-TODO: when to review it.
+We review it when the bistro moves, or when OpenStreetMap changes its tile usage policy.

@@ -26,8 +26,10 @@ many people who open an event's page go on to reserve a seat (requirement R1).
 
 </td></tr></table>
 
-- **The question:** TODO: one sentence
-- **The need or requirement behind it:** TODO:
+- **The question:** Do we measure how the site is used, and with which tool?
+- **The need or requirement behind it:** Our two tasks, reserve a table and find dishes free from an
+  allergen (docs/brief.md, The two tasks). For now we need no numbers about them; later the bistro
+  may want to know how many users start a reservation and give up.
 
 ## Options considered
 
@@ -45,8 +47,8 @@ opens an event's page.
 
 | Option | What it would give | What it would cost |
 | --- | --- | --- |
-| No analytics | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
+| No analytics | Nothing is measured or sent, and nothing is stored on the user's device: `track()` in `src/lib/analytics.ts` sends nothing while `NEXT_PUBLIC_ANALYTICS` is empty. No cookie banner and no extra account. | We cannot see how many users start a reservation and give up. |
+| Vercel Web Analytics | Page views of the site, switched on with `NEXT_PUBLIC_ANALYTICS=vercel` (the starter has it built in). | An extra account, and on the free Hobby plan it records page views only, not our two task events (`filter_used` and `booking_saved`). |
 
 ## The decision
 
@@ -63,10 +65,14 @@ the browser's Network tab open, and saw the request named `view` that records a 
 
 </td></tr></table>
 
-- **We chose:** TODO:
-- **What we installed, and where its settings are:** TODO:
-- **How we checked that it does what we expected:** TODO:
-- **Who took part in the decision:** TODO:
+- **We chose:** no analytics.
+- **What we installed, and where its settings are:** nothing. `NEXT_PUBLIC_ANALYTICS` stays empty in
+  Vercel's settings (checked in Vercel on 28 December 2026), so `track()` in `src/lib/analytics.ts`
+  sends nothing.
+- **How we checked that it does what we expected:** on 28 December 2026, on
+  https://bistro-de-kade.vercel.app, the browser's Network tab filtered on "insights" showed no
+  analytics request after a reload.
+- **Who took part in the decision:** Berk, Enes, Martha, Huiying, Ayoub and Oscar.
 
 ## Why
 
@@ -81,8 +87,11 @@ will answer our question.
 
 </td></tr></table>
 
-- **Why we chose it:** TODO: each reason with what you checked
-- **What this evidence cannot tell us:** TODO:
+- **Why we chose it:** We need no numbers yet for our two tasks (reserve a table; find dishes free
+  from an allergen). No analytics needs no cookie banner and no extra account. On the free Hobby plan,
+  Vercel Web Analytics records page views only, not our two task events: we read this on Vercel's
+  limits and pricing page, and `src/lib/analytics.ts` says the same.
+- **What this evidence cannot tell us:** how many users start a reservation and give up.
 
 ## Consequences
 
@@ -96,11 +105,14 @@ leave the tool, we remove the setting and switch Analytics off in Vercel.
 
 </td></tr></table>
 
-- **Its cost in money and in time:** TODO:
-- **Who maintains it:** TODO:
-- **What we give up:** TODO: what you cannot learn, and what the free plan leaves out
-- **How we could leave the tool later:** TODO:
-- **The data it collects about our users, and whether it needs a cookie banner:** TODO:
+- **Its cost in money and in time:** nothing: no tool is installed.
+- **Who maintains it:** nobody needs to: there is no tool, only the empty setting `NEXT_PUBLIC_ANALYTICS`.
+- **What we give up:** we cannot learn how many users start a reservation and give up.
+- **How we could leave the tool later:** there is no tool to leave. To switch analytics on later,
+  follow the steps in `docs/decisions/README.md` and `src/lib/analytics.ts`: set
+  `NEXT_PUBLIC_ANALYTICS` to `vercel` and build again. Then the privacy page must say so.
+- **The data it collects about our users, and whether it needs a cookie banner:** none, so no cookie
+  banner is needed.
 
 ## Facts read on
 
@@ -115,7 +127,7 @@ limits change, so the date tells the next reader how old the facts are. Add a ro
 
 | Page | Its link | Read on |
 | --- | --- | --- |
-| TODO: | TODO: | TODO: date |
+| Vercel Web Analytics: limits and pricing | https://vercel.com/docs/analytics/limits-and-pricing | 28 December 2026 |
 
 ## Review when
 
@@ -129,4 +141,4 @@ because the free plan cannot answer that.
 
 </td></tr></table>
 
-TODO: when to review it.
+We review it when the bistro wants to know how many users give up while reserving.
