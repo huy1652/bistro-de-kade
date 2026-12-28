@@ -8,7 +8,7 @@ goes wrong.
 **How to fill in this file**
 
 - Write your own text in the lines and tables under each grey box.
-- Replace every , and the hint after it, with your own text. A section that still holds a 
+- Replace every TODO, and the hint after it, with your own text. A section that still holds a TODO
   counts as not filled in.
 - Delete a line or a table row that you do not use.
 - The grey boxes are guidance. The course's checks do not read them, so you may keep them or delete

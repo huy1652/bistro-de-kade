@@ -168,19 +168,20 @@ steps on the live site without asking you.
 **Task 1:** Reserve a table
 
 1. On the home page, the user chooses "Reserve" in the menu.
-2. The Reserve page lists the evenings the bistro is open. The user chooses "Friday dinner".
+2. The Reserve page lists the evenings the bistro is open. On the "Friday dinner" card, the user
+   chooses **Reserve a table**.
 3. The evening's page shows its times, each with the number of "tables left", and the reservation
    form. The user chooses a time that still shows tables left.
 4. The user fills in a name, an e-mail address and the number of guests, and chooses
    **Reserve this table**.
-5. The confirmation page says: "Your table is reserved. This is a practice project: use made-up
-   details."
+5. The confirmation page, titled "Table reserved", says: "Your table is reserved. This is a practice
+   project: use made-up details; no one will contact you."
 
 **Task 2:** Find a dish free from an allergen
 
 1. On the home page, the user chooses "Menu" in the menu.
-2. The Menu page lists the dishes. The user chooses the course "Main" and "Free from: Gluten", and
-   chooses **Show dishes**.
+2. The Menu page lists the dishes. The user chooses "Main" under **Course** and "Gluten" under
+   **Free from**, and chooses **Show dishes**.
 3. The Menu page shows only the main courses without gluten. The user opens a dish.
-4. The dish's page shows its description, price and the list of its allergens, so the user can see
-   that gluten is not one of them.
+4. The dish's page shows its description, its price and, under **Allergens**, the list of its
+   allergens, so the user can see that gluten is not one of them.
