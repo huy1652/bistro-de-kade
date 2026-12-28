@@ -1,5 +1,7 @@
 # Hand-over
 
+Written by: Enes
+
 Everything the next owner of this site needs. Never write a
 password, a secret or a connection string in this file.
 
@@ -28,16 +30,16 @@ repository must be transferred to the library before that member leaves.
 
 </td></tr></table>
 
-- **Live site:** TODO: its address
-- **Repository:** TODO: its address
-- **Admin screen:** TODO: its address
+- **Live site:** https://bistro-de-kade.vercel.app
+- **Repository:** https://github.com/huy1652/bistro-de-kade
+- **Admin screen:** https://bistro-de-kade.vercel.app/admin
 
 | Service | What it holds | Owner (account name, not the password) |
 | --- | --- | --- |
-| GitHub | the code | TODO: |
-| Vercel | the live site and its settings | TODO: |
-| Neon | the database (connected through Vercel) | TODO: |
-| Vercel Blob | the images | TODO: |
+| GitHub | the code | the account `huy1652` (Huiying) |
+| Vercel | the live site and its settings | Huiying's Vercel account (Hobby plan) |
+| Neon | the database (connected through Vercel) | the same Vercel account |
+| Vercel Blob | the images | the same Vercel account |
 
 <table width="100%"><tr></tr><tr><td>
 
@@ -63,12 +65,12 @@ without help.
 
 | Responsibility | Owner (a role) | Who can log in | Last tested |
 | --- | --- | --- | --- |
-| Content | TODO: | TODO: | TODO: |
-| Access | TODO: | TODO: | TODO: |
-| Updates | TODO: | TODO: | TODO: |
-| Monitoring | TODO: | TODO: | TODO: |
-| Backup and restore | TODO: | TODO: | TODO: |
-| Ownership | TODO: | TODO: | TODO: |
+| Content | the content model and data role (Oscar) | all team members, as editors in `/admin` | 28 December 2026: time slots and the privacy page were changed in `/admin` |
+| Access | the releases role (Huiying) | only Huiying can add people in GitHub and Vercel; editors in `/admin` are added by any editor in **Users** | never |
+| Updates | No role yet. Gap: nobody applies security updates to the software (npm packages) after the course. | nobody yet | never |
+| Monitoring | the releases role (Huiying): checks that CI is green and the Vercel deployment is Ready; the reservation with the team code and `/api/course-check` are done before each hand-in | Huiying, in GitHub and Vercel | 28 December 2026 |
+| Backup and restore | No role yet. Gap: Neon keeps the database, but nobody has made a copy or tried to put one back. | nobody yet | never |
+| Ownership | the releases role (Huiying). Gap: the accounts belong to one team member and must be transferred to the bistro before she leaves. | Huiying | never |
 
 <table width="100%"><tr></tr><tr><td>
 
@@ -80,9 +82,12 @@ developer.
 
 </td></tr></table>
 
-- **Who edits which content in `/admin`:** TODO:
-- **How a new editor gets an account:** TODO:
-- **What needs a developer:** TODO:
+- **Who edits which content in `/admin`:** the editors (all team members) edit the evenings and time
+  slots, the dishes and allergens, the pages (Home, About, Contact, Privacy) and Site facts; the
+  bookings can be read there.
+- **How a new editor gets an account:** an existing editor makes it in `/admin` → **Users**.
+- **What needs a developer:** a new field, a new collection or a new page: code, a migration and a pull
+  request.
 
 ## Left out, and in which order
 
@@ -100,11 +105,17 @@ Test it before the library announces the site.
 
 </td></tr></table>
 
-1. TODO: the first thing to build next, and what users lose without it
-2. TODO: the next one, and what users lose without it
+1. Finding 1 of `docs/test-report.md` (not fixed yet): on a phone, the "Reserve a table" button on the
+   home page is hard to find; users go through the menu instead.
+2. The items under "Not in this version" in `docs/brief.md`: online payment, a waiting list for full
+   evenings, and a confirmation e-mail. The brief gives the reason for each, and when to look at it
+   again.
 
-- **What does not work yet, or could break:** TODO:
-- **What to do about it:** TODO:
+There are no requirements with "not yet" in `docs/requirements.md`.
+
+- **What does not work yet, or could break:** the time slots on the live site end on 6 February 2027;
+  after that no time can be reserved until an editor adds new ones.
+- **What to do about it:** add new time slots in `/admin` before then.
 
 ## How you will know it works
 
@@ -118,8 +129,10 @@ before an event, do the reservation task yourself on the live site.
 
 </td></tr></table>
 
-- TODO: what is counted, where it is read, and the number that makes the owner act
-- TODO: a second measure, in the same way
+- Reservations per evening, read in `/admin` → **Bookings** every Monday. With 0 reservations 2 days
+  before an evening, do the reservation task yourself on the live site.
+- Mobile Largest Contentful Paint, read on pagespeed.web.dev once a month (0.8 s on 28 December 2026).
+  Above 2.5 s, look at the image sizes.
 
 How to run, change and deploy the site safely:
 
@@ -136,7 +149,7 @@ member has tried it on the preview.
 </td></tr></table>
 
 - On your own computer: `docs/guides/local-setup.md`.
-- TODO: anything your project does differently, or write "Nothing different".
+- Nothing different.
 - A change reaches the live site through `main`. Never use Vercel's "Promote to Production": use
   Redeploy, and check that the build log shows `MIGRATIONS: verified committed migrations`.
 - **How a change goes live:** A change to the code goes live through a branch and a pull request
@@ -145,4 +158,3 @@ member has tried it on the preview.
 - **How we go back:** To go back to the version before, use **Revert** on the merged pull request on
   GitHub. It opens a new pull request that undoes the change: merge it like any other, so that its
   build runs. A revert leaves the database as it is: a migration that has already run stays.
-- TODO: keep the steps "How a change goes live" and "How we go back" or change them, then delete this line.
